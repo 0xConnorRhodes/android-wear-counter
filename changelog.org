@@ -2,6 +2,16 @@
 
 User-facing changes to the wear_counter Wear OS app. Newest first.
 
+* Hold-to-decrement takes 0.6 seconds
+<2026-11-14 Sat>
+
+Subtracting by hold is 40 percent faster: the gray disc now fills
+the screen in 600 ms instead of one second, so the count ticks down
+sooner. Nothing else changed - release early and the disc pulls back
+without changing anything, a medium press still does nothing, the
+double pulse still lands on the completed hold, and the count still
+never goes below zero.
+
 * Blue +1 launcher icon, and hold-to-decrement takes one second
 <2026-11-14 Sat>
 
