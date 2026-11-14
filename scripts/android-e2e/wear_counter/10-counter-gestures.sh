@@ -53,6 +53,17 @@ for i in $(seq 1 20); do
     if e2e_text_on_screen "isn't responding"; then
         e2e_tap_text "Wait" || true
     fi
+    # Wear OS sysui can pop its quick-settings panel over a fresh
+    # launch; when the app is not resumed, dismiss and relaunch.
+    top="$(adb_e shell dumpsys activity activities 2>/dev/null | grep -m1 topResumedActivity)"
+    case "$top" in
+        *"$PKG"*) ;;
+        *)
+            adb_e shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+            sleep 1
+            e2e_launch "$PKG/.MainActivity"
+            ;;
+    esac
     sleep 1
 done
 assert_count 0

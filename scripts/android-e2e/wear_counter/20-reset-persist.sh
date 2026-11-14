@@ -36,8 +36,22 @@ assert_count() { # N
 haptic_lines() { adb_e logcat -d 2>/dev/null | grep -c "WearCounterHaptics: $1" || true; }
 
 wait_counter() { # N - wait for the counter screen showing N
-    for i in $(seq 1 15); do
+    # A force-stop of the foreground app can leave Wear OS sysui in
+    # front (its quick-settings panel was seen to pop open on its own
+    # right after a force-stop, 2026-11-13). When the app is NOT the
+    # resumed activity, dismiss whatever is (BACK) and launch again
+    # instead of failing on the overlay.
+    for i in $(seq 1 25); do
         if e2e_node_center "$1" >/dev/null 2>&1; then return 0; fi
+        top="$(adb_e shell dumpsys activity activities 2>/dev/null | grep -m1 topResumedActivity)"
+        case "$top" in
+            *"$PKG"*) ;;
+            *)
+                adb_e shell input keyevent KEYCODE_BACK >/dev/null 2>&1 || true
+                sleep 1
+                e2e_launch "$PKG/.MainActivity"
+                ;;
+        esac
         sleep 1
     done
     echo "e2e: FAIL - counter never showed $1" >&2
