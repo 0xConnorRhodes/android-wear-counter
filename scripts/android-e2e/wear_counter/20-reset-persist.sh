@@ -80,9 +80,14 @@ e2e_screenshot 01-restored-three
 echo "e2e: count 3 survived force-stop + relaunch"
 
 # --- 2. Swipe down (from mid-screen) opens the reset screen. ---
+# The app opens the reset screen after 96 dp of downward drag; at the
+# AVD's 320 dpi that is 192 px, so start near the top and travel
+# ~250 px. Mid-screen start: the system owns a swipe from the very
+# top edge, never this one.
 adb_e logcat -c >/dev/null 2>&1 || true
-swipe_down_y_end=$((cy + (sh * 2 / 5)))   # well past the 96 dp threshold
-adb_e shell input swipe "$cx" "$cy" "$cx" "$swipe_down_y_end" 300
+swipe_down_y_start=$((sh / 4))
+swipe_down_y_end=$((sw - sh / 10))
+adb_e shell input swipe "$cx" "$swipe_down_y_start" "$cx" "$swipe_down_y_end" 300
 e2e_wait_text "Reset" 10
 e2e_screenshot 02-reset-screen
 echo "e2e: swipe down opened the reset screen"
@@ -96,7 +101,7 @@ e2e_screenshot 03-back-no-reset
 echo "e2e: swipe right returned to the counter, count still 3"
 
 # --- 4. Reset zeroes, fires Triple, returns to the counter. ---
-adb_e shell input swipe "$cx" "$cy" "$cx" "$swipe_down_y_end" 300
+adb_e shell input swipe "$cx" "$swipe_down_y_start" "$cx" "$swipe_down_y_end" 300
 e2e_wait_text "Reset" 10
 adb_e logcat -c >/dev/null 2>&1 || true
 e2e_tap_text "Reset"
