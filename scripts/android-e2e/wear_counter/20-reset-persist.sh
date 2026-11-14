@@ -104,13 +104,32 @@ echo "e2e: count 3 survived force-stop + relaunch"
 adb_e logcat -c >/dev/null 2>&1 || true
 swipe_down_y_start=$((sh / 3))
 swipe_down_y_end=$((sw - sh / 32))
-adb_e shell input swipe "$cx" "$swipe_down_y_start" "$cx" "$swipe_down_y_end" 300
-e2e_wait_text "Reset" 10
+
+# The injected swipe occasionally loses a race against the Wear OS
+# system gesture recognizers even from mid-screen (the app keeps the
+# counter and nothing opens); a real finger never trips this on the
+# watch face because the system only contests edge-started gestures.
+# Retry the swipe up to 3 times; all three failing means the APP
+# broke, one succeeding means the system ate one injection.
+swipe_down_opens_reset() {
+    local i
+    for i in 1 2 3; do
+        adb_e shell input swipe "$cx" "$swipe_down_y_start" "$cx" "$swipe_down_y_end" 450
+        if e2e_wait_text "Reset" 6; then return 0; fi
+        wait_counter "$RESET_COUNT"   # app must still be on the counter
+    done
+    echo "e2e: FAIL - swipe down never opened the reset screen" >&2
+    e2e_screenshot 99-fail-swipe-down
+    exit 1
+}
+
+RESET_COUNT=3
+swipe_down_opens_reset
 e2e_screenshot 02-reset-screen
 echo "e2e: swipe down opened the reset screen"
 
 # --- 3. Swipe right returns WITHOUT resetting. ---
-adb_e shell input swipe $((sw / 5)) "$cy" $((sw * 4 / 5)) "$cy" 250
+adb_e shell input swipe $((sw / 5)) "$cy" $((sw * 4 / 5)) "$cy" 450
 sleep 1
 wait_counter 3
 assert_count 3
@@ -118,8 +137,9 @@ e2e_screenshot 03-back-no-reset
 echo "e2e: swipe right returned to the counter, count still 3"
 
 # --- 4. Reset zeroes, fires Triple, returns to the counter. ---
-adb_e shell input swipe "$cx" "$swipe_down_y_start" "$cx" "$swipe_down_y_end" 300
-e2e_wait_text "Reset" 10
+# Count is still 3 here (the tap happens once the reset screen is up).
+RESET_COUNT=3
+swipe_down_opens_reset
 adb_e logcat -c >/dev/null 2>&1 || true
 e2e_tap_text "Reset"
 sleep 1
