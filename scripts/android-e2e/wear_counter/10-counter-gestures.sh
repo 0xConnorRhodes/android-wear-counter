@@ -81,6 +81,17 @@ adb_e logcat -d 2>/dev/null | grep "WearCounterHaptics: tapIncrement" | grep -q 
 e2e_screenshot 02-counter-one
 echo "e2e: quick tap -> 1, Single haptic logged"
 
+# Second quick tap: 1 -> 2, another Single.
+adb_e shell input tap "$cx" "$cy"
+sleep 1
+assert_count 2
+[ "$(haptic_lines tapIncrement)" = "2" ] || {
+    echo "e2e: FAIL - expected two tapIncrement haptics after two taps" >&2
+    exit 1
+}
+e2e_screenshot 02b-counter-two
+echo "e2e: second tap -> 2"
+
 # --- 2. Medium press (~800 ms): nothing happens, must NOT increment. ---
 adb_e logcat -c >/dev/null 2>&1 || true
 adb_e shell input swipe "$cx" "$cy" "$cx" "$cy" 800
