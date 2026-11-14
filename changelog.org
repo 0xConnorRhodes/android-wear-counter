@@ -1,0 +1,21 @@
+#+title: wear_counter android app changelog
+
+User-facing changes to the wear_counter Wear OS app. Newest first.
+
+* First version: one rolling counter with hold-to-decrement
+<2026-11-13 Fri>
+
+A standalone Wear OS app with one job: a single count on a fully
+black screen. A quick tap anywhere adds 1 with a short single pulse;
+pressing and holding grows a gray disc from your fingertip and, when
+it fills the screen (1.5 seconds), subtracts exactly 1 with a double
+pulse. A count of zero never goes below zero: holding on an empty
+counter fills the disc but changes nothing. The count is saved on
+every change and comes back when the app reopens, so it rolls
+across launches. Swiping down opens a reset screen with one Reset
+button; Reset zeroes the count with a triple pulse and returns to
+the counter, and swiping right on that screen leaves without
+resetting. A medium press (released after the long-press point but
+before the fill completes) does nothing, so only quick taps
+increment. The screen stays on while the app is open, and haptics
+are the only feedback: no sound.
