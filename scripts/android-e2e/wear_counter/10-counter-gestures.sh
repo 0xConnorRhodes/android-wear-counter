@@ -32,8 +32,8 @@ assert_count() { # N - exact text node AND persisted file agree
     # count.txt is written on every CHANGE, so a fresh install has no
     # file yet: missing reads as 0 (a non-zero expectation then fails
     # here, as it should).
-    stored="$(adb_e shell run-as "$PKG" cat files/count.txt 2>/dev/null | tr -d '\r')"
-    [ -z "$stored" ] && stored=0
+    stored="$(adb_e shell run-as "$PKG" cat files/count.txt 2>/dev/null | tr -d '\r' || true)"
+    if [ -z "$stored" ]; then stored=0; fi
     [ "$stored" = "$1" ] || {
         echo "e2e: FAIL - count.txt says '$stored', expected '$1'" >&2
         exit 1

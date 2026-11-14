@@ -25,8 +25,8 @@ assert_count() { # N
         e2e_screenshot 99-fail-count-"$1"
         exit 1
     }
-    stored="$(adb_e shell run-as "$PKG" cat files/count.txt 2>/dev/null | tr -d '\r')"
-    [ -z "$stored" ] && stored=0
+    stored="$(adb_e shell run-as "$PKG" cat files/count.txt 2>/dev/null | tr -d '\r' || true)"
+    if [ -z "$stored" ]; then stored=0; fi
     [ "$stored" = "$1" ] || {
         echo "e2e: FAIL - count.txt says '$stored', expected '$1'" >&2
         exit 1
