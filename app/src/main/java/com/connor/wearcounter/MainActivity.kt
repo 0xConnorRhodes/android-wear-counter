@@ -34,9 +34,10 @@ import kotlinx.coroutines.delay
 
 /**
  * Hold time on the counter screen that decrements the count (hold to
- * confirm, copied from the earlier wear app's hold-to-confirm fill).
+ * confirm, copied from the earlier wear app's hold-to-confirm fill). One second
+ * as of v3 (was 1.5 s in v1/v2).
  */
-const val HOLD_MS = 1500L
+const val HOLD_MS = 1000L
 
 /** How fast the hold fill pulls back when the press ends early. */
 const val RETRACT_MS = 180L
@@ -53,7 +54,7 @@ private enum class Screen { Counter, Reset }
  * One counter, two screens. The counter screen is a fully black
  * (AMOLED) surface with one large white number: a quick tap anywhere
  * increments; a press and hold grows a gray disc from the touch point
- * and, at full fill (1.5 s), decrements by exactly 1 (floor at zero).
+ * and, at full fill (1 second), decrements by exactly 1 (floor at zero).
  * Swiping down opens a reset screen with one Reset button; swiping
  * right on it returns without resetting. The count is saved to
  * app-private storage on every change and restored on launch.

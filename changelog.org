@@ -2,6 +2,22 @@
 
 User-facing changes to the wear_counter Wear OS app. Newest first.
 
+* Blue +1 launcher icon, and hold-to-decrement takes one second
+<2026-11-14 Sat>
+
+The app now has a real launcher icon: a solid blue circle with a
+bold white "+1" centered on it (the mockup approved for v3). It
+replaces the old plain black-square-with-ring, and as an adaptive
+icon it stays that same blue circle with the +1 inside the Wear
+launcher's round mask at any size.
+
+Subtracting by hold is quicker: the gray disc now fills the screen
+in one second instead of one and a half, so the count ticks down
+sooner. Nothing else about the hold changed - release early and the
+disc pulls back without changing anything, a medium press still does
+nothing, the double pulse still lands on the completed hold, and the
+count still never goes below zero.
+
 * First version: one rolling counter with hold-to-decrement
 <2026-11-13 Fri>
 

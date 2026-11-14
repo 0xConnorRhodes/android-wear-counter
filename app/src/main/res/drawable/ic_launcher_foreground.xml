@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive-icon foreground: white bold sans-serif "+1" (Roboto Bold
+     outlines), centered on the 108x108 canvas. The Wear launcher masks
+     this to a 72-unit circle; the glyph ink is ~42% of that circle's
+     width, per the approved mockup. Background layer is the solid blue
+     field (@color/ic_launcher_background). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M55.09 52.66V56.76H38.88V52.66ZM49.22 46.26V63.47H44.79V46.26Z M69.12 42.15V65.85H64.44V47.55L58.84 49.33V45.63L68.63 42.15Z" />
+</vector>

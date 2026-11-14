@@ -9,9 +9,9 @@
 #    fires the Single haptic (one 45 ms pulse).
 # 2. A medium press (released after the long-press point, before
 #    HOLD_MS) does NOTHING: no increment, no haptic, count unchanged.
-# 3. A 1.5 s hold fires the Double haptic (two 45 ms pulses, 60 ms
+# 3. A 1 s hold fires the Double haptic (two 45 ms pulses, 60 ms
 #    gap) and decrements by exactly ONE while the finger is still
-#    down (input swipe holds the finger down past 1.5 s). A screenshot
+#    down (input swipe holds the finger down past 1 s). A screenshot
 #    is taken mid-hold: gray disc expanding from the touch point under
 #    the white number.
 # 4. Floor at zero: holding at count 0 plays the fill but changes
@@ -103,9 +103,12 @@ assert_count 2
 e2e_screenshot 02b-counter-two
 echo "e2e: second tap -> 2"
 
-# --- 2. Medium press (~800 ms): nothing happens, must NOT increment. ---
+# --- 2. Medium press (600 ms): nothing happens, must NOT increment. ---
+# v3 hold window is 1 s, so a medium press sits between the long-press
+# point (~400 ms) and the fill (1 s); 600 ms leaves margin on both
+# sides.
 adb_e logcat -c >/dev/null 2>&1 || true
-adb_e shell input swipe "$cx" "$cy" "$cx" "$cy" 800
+adb_e shell input swipe "$cx" "$cy" "$cx" "$cy" 600
 sleep 1
 assert_count 2
 [ "$(haptic_lines tapIncrement)" = "0" ] || {
@@ -119,12 +122,12 @@ assert_count 2
 e2e_screenshot 03-after-medium-press
 echo "e2e: medium press left count at 2 with no haptic"
 
-# --- 3. 1.5 s hold: decrement exactly once, Double haptic, finger down. ---
+# --- 3. 1 s hold: decrement exactly once, Double haptic, finger down. ---
 # Hold in the background so we can screenshot the disc mid-fill.
 adb_e logcat -c >/dev/null 2>&1 || true
 adb_e shell input swipe "$cx" "$cy" "$cx" "$cy" 2000 &
 swipe_pid=$!
-sleep 1   # ~2/3 through the 1.5 s fill
+sleep 0.6   # ~60% through the 1 s fill
 e2e_screenshot 04-fill-mid-hold
 wait $swipe_pid
 sleep 1
@@ -137,7 +140,7 @@ adb_e logcat -d 2>/dev/null | grep "WearCounterHaptics: holdDecrement" | grep -q
     echo "e2e: FAIL - holdDecrement is not the Double shape" >&2
     exit 1
 }
-echo "e2e: 1.5 s hold -> 2 becomes 1, Double haptic logged, mid-hold disc screenshotted"
+echo "e2e: 1 s hold -> 2 becomes 1, Double haptic logged, mid-hold disc screenshotted"
 
 # --- 4. Hold down to 0, then floor at zero. ---
 adb_e logcat -c >/dev/null 2>&1 || true
