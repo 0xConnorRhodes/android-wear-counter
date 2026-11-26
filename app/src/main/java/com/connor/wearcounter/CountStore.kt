@@ -10,10 +10,10 @@ import java.io.File
  * A one-line text file in filesDir: writing is atomic enough for a
  * single-process UI app (writeText truncates and writes in one call),
  * and any read failure or garbage content falls back to 0 rather than
- * crashing the counter. Loading is synchronous: like the earlier wear app's
- * first-frame permission lookup, the read is a tiny local file read,
- * cheap enough to run during the first composition so the very first
- * frame already shows the restored count instead of a placeholder 0.
+ * crashing the counter. Callers load and save on Dispatchers.IO
+ * (cold-start gardening, cold-start gardening): composition never touches
+ * the file, and the screen stays black until the restored count lands
+ * (the file is a few bytes, so this is a frame or two on a watch).
  */
 internal object CountStore {
 

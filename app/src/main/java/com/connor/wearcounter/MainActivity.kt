@@ -19,6 +19,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,7 +31,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Hold time on the counter screen that decrements the count (hold to
@@ -73,9 +77,20 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun WearCounterScreen() {
     val context = LocalContext.current
-    // Restored synchronously so the very first frame already shows the
-    // persisted count (see CountStore).
-    var count by remember { mutableStateOf(CountStore.load(context)) }
+    // Restored on Dispatchers.IO (cold-start gardening, cold-start gardening):
+    // the file read used to run inside this remember block on the main
+    // thread. The screen renders black (its normal background) until the
+    // restore lands, so no placeholder count is ever shown or tapped.
+    var count by remember { mutableStateOf(0) }
+    var restored by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(Unit) {
+        count = withContext(Dispatchers.IO) { CountStore.load(context) }
+        restored = true
+    }
+    fun persist(value: Int) {
+        scope.launch(Dispatchers.IO) { CountStore.save(context, value) }
+    }
     var screen by remember { mutableStateOf(Screen.Counter) }
 
     // Hold-to-confirm fill state (counter screen only), same shape as
@@ -99,7 +114,7 @@ private fun WearCounterScreen() {
     fun resetCount() {
         // Set to 0, Triple cue, back to the counter screen.
         count = 0
-        CountStore.save(context, count)
+        persist(count)
         Haptics.triple(context)
         screen = Screen.Counter
     }
@@ -112,7 +127,7 @@ private fun WearCounterScreen() {
         // fires nothing more, and the eventual release fires nothing.
         if (count > 0) {
             count -= 1
-            CountStore.save(context, count)
+            persist(count)
             Haptics.double(context)
         }
     }
@@ -163,7 +178,7 @@ private fun WearCounterScreen() {
             onPressEnd = { isPressing = false },
             onTap = {
                 count += 1
-                CountStore.save(context, count)
+                persist(count)
                 Haptics.single(context)
             },
             onDragDelta = { px -> counterDragPx += px },
