@@ -68,6 +68,17 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Debug builds only: flag main-thread disk IO in logcat
+        // (StrictMode) - the cold-start e2e scenario asserts on these.
+        // See learnings/cold-start-main-thread-io.md.
+        if (BuildConfig.DEBUG) {
+            android.os.StrictMode.setThreadPolicy(
+                android.os.StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build()
+            )
+            android.os.StrictMode.setVmPolicy(
+                android.os.StrictMode.VmPolicy.Builder().detectAll().penaltyLog().build()
+            )
+        }
         // The screen must not sleep while the app is open.
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContent { WearCounterScreen() }
