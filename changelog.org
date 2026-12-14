@@ -9,8 +9,8 @@ The counter restored its persisted count with a synchronous file
 read inside remember and wrote the file on the main thread on every
 tap, hold, and reset. The restore now loads on Dispatchers.IO (the
 screen stays black until it lands, a few ms for a one-line file) and
-every save is posted to Dispatchers.IO. Found by the new run-checks
-cold-start check.
+every save is posted to Dispatchers.IO. Found by a cold-start
+disk-IO check.
 
 * Hold-to-decrement takes 0.6 seconds
 <2026-11-14 Sat>

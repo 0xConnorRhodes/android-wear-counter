@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # wear_counter reset screen + persistence (v1), on a round Wear OS AVD.
 #
+# Run standalone against a booted round Wear OS emulator with the app
+# installed (build first: ./gradlew :app:assembleDebug):
+#   ANDROID_SERIAL=emulator-5554 bash scripts/android-e2e/wear_counter/20-reset-persist.sh
+#
 # Asserted here:
 # 1. Persistence: tap to 3, force-stop the app, relaunch - the count
 #    comes back as 3 (rolling count survives the app closing).

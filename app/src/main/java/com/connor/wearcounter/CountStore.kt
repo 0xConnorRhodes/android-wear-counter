@@ -11,7 +11,7 @@ import java.io.File
  * single-process UI app (writeText truncates and writes in one call),
  * and any read failure or garbage content falls back to 0 rather than
  * crashing the counter. Callers load and save on Dispatchers.IO
- * (cold-start gardening, cold-start gardening): composition never touches
+ * (cold-start gardening): composition never touches
  * the file, and the screen stays black until the restored count lands
  * (the file is a few bytes, so this is a frame or two on a watch).
  */

@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # wear_counter launcher icon (v3), on the round Wear OS AVD.
 #
+# Run standalone against a booted round Wear OS emulator with the app
+# installed (build first: ./gradlew :app:assembleDebug):
+#   ANDROID_SERIAL=emulator-5554 bash scripts/android-e2e/wear_counter/30-icon.sh
+#
 # The v3 icon is an adaptive icon: solid blue (#1E6EDC) background
 # masked to the Wear launcher's circle, white bold "+1" foreground.
 # Asserted here:

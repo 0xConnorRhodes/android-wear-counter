@@ -37,9 +37,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Hold time on the counter screen that decrements the count (hold to
- * confirm, copied from the earlier wear app's hold-to-confirm fill). 600 ms
- * as of v4 (was 1 s in v3, 1.5 s in v1/v2).
+ * Hold time on the counter screen that decrements the count (hold
+ * to confirm: the fill reads as a deliberate press, not a long one).
+ * 600 ms as of v4 (was 1 s in v3, 1.5 s in v1/v2).
  */
 const val HOLD_MS = 600L
 
@@ -70,7 +70,6 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // Debug builds only: flag main-thread disk IO in logcat
         // (StrictMode) - the cold-start e2e scenario asserts on these.
-        // See learnings/cold-start-main-thread-io.md.
         if (BuildConfig.DEBUG) {
             android.os.StrictMode.setThreadPolicy(
                 android.os.StrictMode.ThreadPolicy.Builder().detectAll().penaltyLog().build()
@@ -88,7 +87,7 @@ class MainActivity : ComponentActivity() {
 @Composable
 private fun WearCounterScreen() {
     val context = LocalContext.current
-    // Restored on Dispatchers.IO (cold-start gardening, cold-start gardening):
+    // Restored on Dispatchers.IO (cold-start gardening): composition
     // the file read used to run inside this remember block on the main
     // thread. The screen renders black (its normal background) until the
     // restore lands, so no placeholder count is ever shown or tapped.
@@ -104,8 +103,8 @@ private fun WearCounterScreen() {
     }
     var screen by remember { mutableStateOf(Screen.Counter) }
 
-    // Hold-to-confirm fill state (counter screen only), same shape as
-    // the earlier wear app: the disc grows from the exact press offset.
+    // Hold-to-confirm fill state (counter screen only): the disc
+    // grows from the exact press offset.
     var pressOffset by remember { mutableStateOf(Offset.Zero) }
     var pressStartMs by remember { mutableStateOf(0L) }
     var isPressing by remember { mutableStateOf(false) }
@@ -146,8 +145,8 @@ private fun WearCounterScreen() {
     // Hold progress: while a press is down on the counter screen the
     // gray disc grows linearly with elapsed hold time; reaching
     // HOLD_MS fires the decrement. A press released early retracts
-    // the fill over RETRACT_MS and leaves the count untouched. The
-    // 16 ms poll of elapsed press time is the the earlier wear app mechanism.
+    // the fill over RETRACT_MS and leaves the count untouched. Fill
+    // progress polls elapsed press time every 16 ms.
     LaunchedEffect(isPressing) {
         if (isPressing) {
             val start = pressStartMs
@@ -227,8 +226,7 @@ private fun CounterScreen(
     onDragReset: () -> Unit,
     onSwipeDown: () -> Unit,
 ) {
-    // Counter-screen gestures, same split as the earlier wear app's recording
-    // screen:
+    // Counter-screen gestures:
     // - A quick tap (released before the long-press timeout) fires
     //   onTap on release: count +1, Single haptic.
     // - A press still down at the long-press timeout is consumed by

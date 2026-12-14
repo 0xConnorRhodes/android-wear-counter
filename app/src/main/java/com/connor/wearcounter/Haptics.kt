@@ -8,7 +8,7 @@ import android.util.Log
 /**
  * Haptic cues: the only feedback the app gives (no sound).
  *
- * Three fixed shapes, same VibrationEffect approach as the earlier wear app:
+ * Three fixed shapes, each a VibrationEffect waveform:
  * - Tap increments: Single, one 45 ms pulse.
  * - Hold complete (decrement): Double, two 45 ms pulses with a 60 ms
  *   gap between them.

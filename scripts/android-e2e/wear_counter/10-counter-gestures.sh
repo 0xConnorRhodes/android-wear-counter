@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # wear_counter counter-screen gestures (v1), on a round Wear OS AVD.
 #
+# Run standalone against a booted round Wear OS emulator with the app
+# installed (build first: ./gradlew :app:assembleDebug):
+#   ANDROID_SERIAL=emulator-5554 bash scripts/android-e2e/wear_counter/10-counter-gestures.sh
+#
 # Asserted here (count checked two ways: the exact uiautomator text
 # node AND files/count.txt via run-as, so a dump false-positive can
 # never pass; haptics via the app's WearCounterHaptics logcat lines -
