@@ -2,7 +2,7 @@
 
 User-facing changes to the wear_counter Wear OS app. Newest first.
 
-* Cold-start gardening: count restore and saves move off the main thread
+* Cold-start gardening: count restore and saves move off the main thread (v6)
 <2026-11-26 Thu>
 
 The counter restored its persisted count with a synchronous file
