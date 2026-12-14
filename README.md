@@ -12,7 +12,7 @@ square:
 - Pressing and holding grows a gray disc from the exact touch point;
   when it fills the screen (600 ms) the count decrements by exactly
   1, with a double pulse. Releasing early retracts the fill without
-  changing anything, and a count of zero never goes below zero.
+  changing anything, and an empty counter never drops below zero.
 - Swiping down opens a reset screen with one Reset button; Reset
   zeroes the count with a triple pulse. Swiping right on that screen
   returns without resetting.
