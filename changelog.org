@@ -3,7 +3,6 @@
 User-facing changes to the wear_counter Wear OS app. Newest first.
 
 * Cold-start gardening: count restore and saves move off the main thread (v6)
-<2026-11-26 Thu>
 
 The counter restored its persisted count with a synchronous file
 read inside remember and wrote the file on the main thread on every
@@ -13,7 +12,6 @@ every save is posted to Dispatchers.IO. Found by a cold-start
 disk-IO check.
 
 * Hold-to-decrement takes 0.6 seconds
-<2026-11-14 Sat>
 
 Subtracting by hold is 40 percent faster: the gray disc now fills
 the screen in 600 ms instead of one second, so the count ticks down
@@ -23,7 +21,6 @@ double pulse still lands on the completed hold, and the count still
 never goes below zero.
 
 * Blue +1 launcher icon, and hold-to-decrement takes one second
-<2026-11-14 Sat>
 
 The app now has a real launcher icon: a solid blue circle with a
 bold white "+1" centered on it (the mockup approved for v3). It
@@ -39,7 +36,6 @@ nothing, the double pulse still lands on the completed hold, and the
 count still never goes below zero.
 
 * First version: one rolling counter with hold-to-decrement
-<2026-11-13 Fri>
 
 A standalone Wear OS app with one job: a single count on a fully
 black screen. A quick tap anywhere adds 1 with a short single pulse;
